@@ -6,7 +6,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Décompresser le projet
-        run: unzip -o the-war-dead.zip -d projet
+        run: |
+          ZIP=$(find . -iname '*war*dead*.zip' | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "Zip introuvable. Fichiers du depot :"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          unzip -o "$ZIP" -d projet
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
