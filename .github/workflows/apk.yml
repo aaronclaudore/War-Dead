@@ -1,0 +1,22 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Décompresser le projet
+        run: unzip -o the-war-dead.zip -d projet
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+      - name: Compiler l'APK
+        run: gradle -p projet assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-war-dead-apk
+          path: projet/app/build/outputs/apk/debug/*.apk
