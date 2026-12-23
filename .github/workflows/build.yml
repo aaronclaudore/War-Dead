@@ -1,0 +1,27 @@
+name: The War dead 1.2
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Décompresser le jeu
+        run: unzip -o The-War-dead-1.2.zip -d jeu
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Construire l'APK
+        run: gradle -p jeu assembleDebug --stacktrace
+      - run: cp jeu/app/build/outputs/apk/debug/app-debug.apk "The War dead 1.2.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: The War dead 1.2
+          path: The War dead 1.2.apk
