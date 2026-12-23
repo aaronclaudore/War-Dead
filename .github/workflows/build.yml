@@ -19,7 +19,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Construire l'APK
-        run: gradle -p jeu assembleDebug --stacktrace
+        run: gradle -p jeu assembleDebug --stacktrace "-Dorg.gradle.jvmargs=-Xmx4g"
       - run: cp jeu/app/build/outputs/apk/debug/app-debug.apk "The War dead 1.2.apk"
       - uses: actions/upload-artifact@v4
         with:
